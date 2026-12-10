@@ -21,51 +21,52 @@ declare(strict_types=1); // Ενεργοποίηση αυστηρού τύπου
 
 //Κεντικές Συναρτήσεις ελέγχου παιχνιδού --------------------------------------------------------
 
-function isWallPlacementValid(int $x, int $y, string $orientation, array $game): bool
+
+function applyWall(array $game, int $x, int $y, string $orientation): ?array
 {
-
-    if ($game['players'][$game['turn']]['walls'] <= 0) {
-
-        return false; // Ο παίκτης δεν έχει διαθέσιμους τοίχους
+    //Έλεγχος αν επιτρέπεται ο τοίχος (απόθεμα, όρια, σύγκρουση, BFS μη εγκλωβισμού)
+    if (!isWallPlacementValid($x, $y, $orientation, $game)) {
+        return null; // Παράνομη τοποθέτηση τοίχου
     }
 
-    // Έλεγχος αν η θέση του τοίχου είναι έγκυρη και μέσα στο ταμπλό
-    if (!IsWallPositionValid($x, $y, $orientation)) {
+    //Προσθήκη του τοίχου στο ταμπλό
+    $game['walls'][] = [
+        'x' => $x,
+        'y' => $y,
+        'orientation' => $orientation
+    ];
 
-        return false;
-    }
+    //Μείωση των διαθέσιμων τοίχων του παίκτη κατά 1
+    $game = decreaseWalls($game);
 
-    // Έλεγχος για σύγκρουση με υπάρχοντες τοίχους
-    if (hasWallCollision($game['walls'], $x, $y, $orientation)) {
-        return false;
-    }
-
-    //decreaseWalls($game); // Μείωση των διαθέσιμων τοίχων του παίκτη Δεν θα μπει εδώ απλος τώρα για ομαδοποίησει.
-
-    return true; // Η τοποθέτηση του τοίχου είναι έγκυρη
+    //Αλλαγή σειράς και ανανέωση χρονομέτρου (ο τοίχος δεν δίνει άμεση νίκη)
+    return nextTurn($game);
 }
 
 
 
 
 
-
-
-function IsPlayWin(array $game): ?int
+function applyMove(array $game, int $newX, int $newY): ?array
 {
 
-    #Έλεγχος αν ο παίκτης έχει φτάσει στην αντίθετη πλευρά του ταμπλό
-    if ($game['turn'] === 1 && $game['players'][1]['y'] === $game['players'][1]['goal_y']) {
-        return 1; // Ο Παίκτης 1 κερδίζει
-
-    } elseif ($game['turn'] === 2 && $game['players'][2]['y'] === $game['players'][2]['goal_y']) {
-
-        return 2; // Ο Παίκτης 2 κερδίζει
-
+    $validMoves = validMovementSetOfPlayer($game);
+    // Έλεγχος αν η νέα θέση υπάρχει στον πίνακα με τις έγκυρες κινήσεις του παίκτη
+    if (!in_array(['x' => $newX, 'y' => $newY], $validMoves, true)) {
+        return null; // Παράνομη κίνηση
+    }
+    $game['players'][$game['turn']]['x'] = $newX;
+    $game['players'][$game['turn']]['y'] = $newY;
+    // Eλέγχουμε αν ο παίκτης έχει κερδίσει με αυτή την κίνηση, αν ναι επιστρέφουμε το παιχνίδι χωρίς να αλλάξουμε τον γύρο
+    if (IsPlayWin($game) !== null) {
+        return $game; // Ο παίκτης κέρδισε, δεν αλλάζουμε τον γύρο
     }
 
-    return null;
+
+    return nextTurn($game);
 }
+
+
 
 
 
@@ -79,61 +80,48 @@ function PlayerHasTime(array $game, int $limit = 40): bool
         $elapsedTime = $currentTime - $game['last_move_time'];
         return $elapsedTime <= $limit; // Ελέγχουμε αν έχουν περάσει λιγότερα από $limit δευτερόλεπτα
     }
-    // $game['turn'] = $game['turn'] === 1 ? 2 : 1; // Επαναφορά της σειράς στον παίκτη 1
     return true; // Αν δεν υπάρχει last_move_time, θεωρούμε ότι ο παίκτης έχει χρόνο
 
 }
 
 
 
-
-
-
-
-
-
-#Επιστρέφει ένα πίνακα με τις έγκυρες κινήσεις του παίκτη
-
+#Επιστρέφει ένα πίνακα με τις έγκυρες συντεταγμένες κινήσεις του παίκτη (απλές κινήσεις και άλματα)
 function validMovementSetOfPlayer(array $game): array
-
 {
     $player = $game['players'][$game['turn']];
     $walls = $game['walls'];
-    #Αρχικοποίηση των κινήσεων με βάση τα όρια του ταμπλό
-    $moves = [
-        'up' => IsInsideBoard($player['x'], $player['y'] + 1),
-        'down' => IsInsideBoard($player['x'], $player['y'] - 1),
-        'left' => IsInsideBoard($player['x'] - 1, $player['y']),
-        'right' => IsInsideBoard($player['x'] + 1, $player['y'])
+    $opponentTurn = $game['turn'] === 1 ? 2 : 1;
+    $opponent = $game['players'][$opponentTurn];
+    //Οι 4 πιθανές γειτονικές θέσεις γύρω από τον παίκτη
+    $standardMoves = [
+        ['x' => $player['x'], 'y' => $player['y'] + 1], // πάνω
+        ['x' => $player['x'], 'y' => $player['y'] - 1], // κάτω
+        ['x' => $player['x'] - 1, 'y' => $player['y']], // αριστερά
+        ['x' => $player['x'] + 1, 'y' => $player['y']], // δεξιά
     ];
+    $moves = [];
 
-    #Έλεγχος για τοίχους που εμποδίζουν την κίνηση
-    foreach ($walls as $wall) {
 
-        // Έλεγχος για οριζόντιους τοίχους
-        if ($wall['orientation'] === 'H') {
-            $sameColumn = ($player['x'] === $wall['x'] || $player['x'] === $wall['x'] + 1);
-            if ($sameColumn && $player['y'] === $wall['y']) {
-                $moves['up'] = false;
-            }
+    foreach ($standardMoves as $pos) {
+        //Ελεγχουμε αν η θέση του παίχτει έιναι 1 τετράγωνο μακριά από 
+        //τον αντίπαλο και αν είναι το χειριστή η συνάρτηση PlayerHasPlayerNearby()
+        if ($pos['x'] === $opponent['x'] && $pos['y'] === $opponent['y']) {
+            continue; // Αποκλείουμε την κίνηση προς τη θέση του αντιπάλου
+        }
 
-            if ($sameColumn && $player['y'] === $wall['y'] + 1) {
-                $moves['down'] = false;
-            }
-        // Έλεγχος για κάθετους τοίχους
-        } elseif ($wall['orientation'] === 'V') {
-            $sameRow = ($player['y'] === $wall['y'] || $player['y'] === $wall['y'] + 1);
-            if ($sameRow && $player['x'] === $wall['x']) {
-                $moves['right'] = false;
-            }
-
-            if ($sameRow && $player['x'] === $wall['x'] + 1) {
-                $moves['left'] = false;
-            }
+        // Έλεγχος αν η θέση είναι εντός του ταμπλό και αν δεν υπάρχει τοίχος ανάμεσα στον παίκτη και την καινούργια θέση
+        if (IsInsideBoard($pos['x'], $pos['y']) && !hasWallBetween($walls, $player['x'], $player['y'], $pos['x'], $pos['y'])) {
+            $moves[] = ['x' => $pos['x'], 'y' => $pos['y']];
         }
     }
-
-
+    // Προσθέτουμε τυχόν έγκυρες κινήσεις άλματος (ευθεία ή διαγώνια) πάνω από τον αντίπαλο
+    $Jumps = PlayerHasPlayerNearby($game);
+    if (!empty($Jumps)) {
+        foreach ($Jumps as $jump) {
+            $moves[] = ['x' => $jump['x'], 'y' => $jump['y']];
+        }
+    }
 
     return $moves;
 }
@@ -147,7 +135,7 @@ function validMovementSetOfPlayer(array $game): array
 #Ελέγχει αν οι συντεταγμένες είναι εντός του ταμπλό
 function IsInsideBoard(int $x, int $y): bool
 {
-    return ($x >= 0 && $x < 9 && $y >= 0 && $y < 9);
+    return (($x >= 0 && $x < 9) && ($y >= 0 && $y < 9));
 }
 
 
@@ -175,6 +163,35 @@ function hasWallCollision(array $walls, int $x, int $y, string $orientation): bo
     return false; // Δεν υπάρχει σύγκρουση
 }
 
+function isWallPlacementValid(int $x, int $y, string $orientation, array $game): bool
+{
+
+    if ($game['players'][$game['turn']]['walls'] <= 0) {
+
+        return false; // Ο παίκτης δεν έχει διαθέσιμους τοίχους
+    }
+
+    // Έλεγχος αν η θέση του τοίχου είναι έγκυρη και μέσα στο ταμπλό
+    if (!IsWallPositionValid($x, $y, $orientation)) {
+
+        return false;
+    }
+
+    // Έλεγχος για σύγκρουση με υπάρχοντες τοίχους
+    if (hasWallCollision($game['walls'], $x, $y, $orientation)) {
+        return false;
+    }
+    // Προσθήκη του τοίχου προσωρινά για να ελέγξουμε αν εγκλωβίζει κάποιον παίκτη
+    $tempWalls = $game['walls'];
+    $tempWalls[] = ['x' => $x, 'y' => $y, 'orientation' => $orientation];
+    // Έλεγχος αν η τοποθέτηση του τοίχου δεν εγκλωβίζει κανέναν παίκτη
+    if (shortestPathSteps($tempWalls, $game['players'][1]) === null || shortestPathSteps($tempWalls, $game['players'][2]) === null) {
+        return false;
+    }
+    //decreaseWalls($game); // Η μείωση των τοίχων γίνεται στη συνάρτηση εκτέλεσης (applyWall), όχι στον έλεγχο
+
+    return true; // Η τοποθέτηση του τοίχου είναι έγκυρη
+}
 
 #Μειώνει τον αριθμό των διαθέσιμων τοίχων του παίκτη κατά 1
 function decreaseWalls(array $game): array
@@ -197,5 +214,190 @@ function IsWallPositionValid(int $x, int $y, string $orientation): bool
     return false;
 }
 
+
+
+// Επιστρέφει τις έγκυρες κινήσεις άλματος (ευθεία ή διαγώνια και για τοίχους) αν ο αντίπαλος είναι δίπλα στον παίκτη 
+function PlayerHasPlayerNearby(array $game): array
+{
+    $player = $game['players'][$game['turn']];
+    $opponentTurn = $game['turn'] === 1 ? 2 : 1;
+    $opponent = $game['players'][$opponentTurn];
+    $walls = $game['walls'];
+
+    $dx = $player['x'] - $opponent['x'];
+    $dy = $player['y'] - $opponent['y'];
+
+    $moves = [];
+
+    if ($dx < -1 || $dx > 1 || $dy < -1 || $dy > 1 || abs($dx) + abs($dy) !== 1) {
+        return []; // Ο αντίπαλος δεν είναι 1 τετράγωνο δίπλα στον παίκτη
+    }
+
+    // Έλεγχος για τοίχο ανάμεσα στους παίκτες
+    if (hasWallBetween($walls, $player['x'], $player['y'], $opponent['x'], $opponent['y'])) {
+        return [];
+    }
+
+    if ($dx === 1 && $dy === 0) {
+        // Ο αντίπαλος είναι αριστερά από τον παίκτη (χ1 -1 = χ2)
+        if (IsInsideBoard($player['x'] - 2, $player['y']) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $player['x'] - 2, $player['y'])) {
+            $moves[] = ['x' => $player['x'] - 2, 'y' => $player['y']]; // Ο αντίπαλος είναι αριστερά από τον παίκτη και η μελλοντική θέση είναι εντός του ταμπλό
+        }
+        // Το ευθύ άλμα αριστερά εμποδίζεται (τοίχος ή άκρη ταμπλό) — έλεγχος διαγώνιων
+        else {
+
+            if (IsInsideBoard($opponent['x'], $opponent['y'] + 1) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $opponent['x'], $opponent['y'] + 1)) {
+                $moves[] = ['x' => $opponent['x'], 'y' => $opponent['y'] + 1];
+            }
+            if (IsInsideBoard($opponent['x'], $opponent['y'] - 1) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $opponent['x'], $opponent['y'] - 1)) {
+                $moves[] = ['x' => $opponent['x'], 'y' => $opponent['y'] - 1];
+            }
+        }
+    }
+
+    if ($dx === -1 && $dy === 0) {
+        // Ο αντίπαλος είναι δεξιά από τον παίκτη(χ1 +1 = χ2)
+        if (IsInsideBoard($player['x'] + 2, $player['y']) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $player['x'] + 2, $player['y'])) {
+
+            $moves[] = ['x' => $player['x'] + 2, 'y' => $player['y']]; // Ο αντίπαλος είναι δεξιά από τον παίκτη και η μελλοντική θέση είναι εντός του ταμπλό
+        }
+        // Το ευθύ άλμα δεξιά εμποδίζεται (τοίχος ή άκρη ταμπλό) — έλεγχος διαγώνιων
+        else {
+            if (IsInsideBoard($opponent['x'], $opponent['y'] + 1) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $opponent['x'], $opponent['y'] + 1)) {
+                $moves[] = ['x' => $opponent['x'], 'y' => $opponent['y'] + 1];
+            }
+            if (IsInsideBoard($opponent['x'], $opponent['y'] - 1) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $opponent['x'], $opponent['y'] - 1)) {
+                $moves[] = ['x' => $opponent['x'], 'y' => $opponent['y'] - 1];
+            }
+        }
+    }
+    if ($dx === 0 && $dy === 1) {
+        // Ο αντίπαλος είναι κάτω από τον παίκτη(y1 -1 = y2)
+        if (IsInsideBoard($player['x'], $player['y'] - 2) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $player['x'], $player['y'] - 2)) {
+
+            $moves[] = ['x' => $player['x'], 'y' => $player['y'] - 2]; // Ο αντίπαλος είναι κάτω από τον παίκτη και η μελλοντική θέση είναι εντός του ταμπλό
+        }
+        // Το ευθύ άλμα κάτω εμποδίζεται (τοίχος ή άκρη ταμπλό) — έλεγχος διαγώνιων
+        else {
+
+            if (IsInsideBoard($opponent['x'] - 1, $opponent['y']) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $opponent['x'] - 1, $opponent['y'])) {
+                $moves[] = ['x' => $opponent['x'] - 1, 'y' => $opponent['y']];
+            }
+            if (IsInsideBoard($opponent['x'] + 1, $opponent['y']) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $opponent['x'] + 1, $opponent['y'])) {
+                $moves[] = ['x' => $opponent['x'] + 1, 'y' => $opponent['y']];
+            }
+        }
+    }
+    if ($dx === 0 && $dy === -1) {
+        // Ο αντίπαλος είναι πάνω από τον παίκτη(y1 +1 = y2)
+        if (IsInsideBoard($player['x'], $player['y'] + 2) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $player['x'], $player['y'] + 2)) {
+
+            $moves[] = ['x' => $player['x'], 'y' => $player['y'] + 2]; // Ο αντίπαλος είναι πάνω από τον παίκτη και η μελλοντική θέση είναι εντός του ταμπλό
+        }
+        // Το ευθύ άλμα πάνω εμποδίζεται (τοίχος ή άκρη ταμπλό) — έλεγχος διαγώνιων
+        else {
+
+            if (IsInsideBoard($opponent['x'] - 1, $opponent['y']) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $opponent['x'] - 1, $opponent['y'])) {
+                $moves[] = ['x' => $opponent['x'] - 1, 'y' => $opponent['y']];
+            }
+            if (IsInsideBoard($opponent['x'] + 1, $opponent['y']) && !hasWallBetween($walls, $opponent['x'], $opponent['y'], $opponent['x'] + 1, $opponent['y'])) {
+                $moves[] = ['x' => $opponent['x'] + 1, 'y' => $opponent['y']];
+            }
+        }
+    }
+
+    return $moves;
+}
+
+
+// Έλεγχος αν υπάρχει τοίχος ανάμεσα σε δύο σημεία
+function hasWallBetween(array $walls, int $x1, int $y1, int $x2, int $y2): bool
+{
+    foreach ($walls as $wall) {
+        if ($wall['orientation'] === 'H') {
+            $sameColumn = ($x1 === $wall['x'] || $x1 === $wall['x'] + 1);
+            // Κίνηση πάνω (y1 -> y1+1) ή κάτω (y1+1 -> y1) πάνω από τον οριζόντιο τοίχο
+            if ($sameColumn && (
+                ($y1 === $wall['y'] && $y2 === $wall['y'] + 1) ||
+                ($y1 === $wall['y'] + 1 && $y2 === $wall['y'])
+            )) {
+                return true;
+            }
+        } elseif ($wall['orientation'] === 'V') {
+            $sameRow = ($y1 === $wall['y'] || $y1 === $wall['y'] + 1);
+            // Κίνηση δεξιά (x1 -> x1+1) ή αριστερά (x1+1 -> x1) μέσα από τον κάθετο τοίχο
+            if ($sameRow && (
+                ($x1 === $wall['x'] && $x2 === $wall['x'] + 1) ||
+                ($x1 === $wall['x'] + 1 && $x2 === $wall['x'])
+            )) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
+// Έλεγχος αν υπάρχει έγκυρη διαδρομή για τον παίκτη προς τη γραμμή τερματισμού(BFS algorithm) και επιστρέφει
+// τον ελάχιστο αριθμό βημάτων μέχρι τον στόχο
+function shortestPathSteps(array $walls, array $player): ?int
+{
+    $startX = $player['x'];
+    $startY = $player['y'];
+    $goalY = $player['goal_y'];
+
+    $queue = new SplQueue();
+    $queue->enqueue([$startX, $startY, 0]); // [x, y, βήματα μέχρι εδώ]
+
+    $visited = [];
+    $visited[$startX . ',' . $startY] = true;
+
+    $directions = [[0, 1], [0, -1], [-1, 0], [1, 0]];
+
+    while (!$queue->isEmpty()) {
+        [$x, $y, $steps] = $queue->dequeue();
+
+        if ($y === $goalY) {
+            return $steps; // Ελάχιστα βήματα για τον τερματισμό
+        }
+
+        foreach ($directions as [$dx, $dy]) {
+            $nx = $x + $dx;
+            $ny = $y + $dy;
+            $key = $nx . ',' . $ny;
+
+            if (IsInsideBoard($nx, $ny) && !isset($visited[$key]) && !hasWallBetween($walls, $x, $y, $nx, $ny)) {
+                $visited[$key] = true;
+                $queue->enqueue([$nx, $ny, $steps + 1]);
+            }
+        }
+    }
+
+    return null; // Δεν υπάρχει διαδρομή (εγκλωβισμός)
+}
+//Ελεγχει αν νίκεσε ο παίκτης και επιστρέφει τον αριθμό του νικητή ή null αν δεν υπάρχει νικητής
+function IsPlayWin(array $game): ?int
+{
+
+    #Έλεγχος αν ο παίκτης έχει φτάσει στην αντίθετη πλευρά του ταμπλό
+    if ($game['turn'] === 1 && $game['players'][1]['y'] === $game['players'][1]['goal_y']) {
+        return 1; // Ο Παίκτης 1 κερδίζει
+
+    } elseif ($game['turn'] === 2 && $game['players'][2]['y'] === $game['players'][2]['goal_y']) {
+
+        return 2; // Ο Παίκτης 2 κερδίζει
+
+    }
+
+    return null;
+}
+
+// Επιστρέφει την αλλαγή σειράς του παίκτη που παίζει και ενημερώνει τον χρόνο της τελευταίας κίνησης
+function nextTurn(array $game): array
+{
+    $game['turn'] = $game['turn'] === 1 ? 2 : 1;
+    $game['last_move_time'] = time(); // Ενημέρωση του χρόνου της τελευταίας κίνησης
+    return $game;
+}
 
 //Κλείνει το αρχείο Quoridor.php χωρίς να κλείσει την PHP tag για να επιτρέψει την εισαγωγή του σε άλλα αρχεία χωρίς προβλήματα.
