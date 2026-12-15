@@ -422,4 +422,8 @@ body {
     .wall-count {
         font-size: 10px;
     }
+    .board-cell.selected {
+        outline: 3px solid #315b43;
+        outline-offset: -5px;
+    }
 }
