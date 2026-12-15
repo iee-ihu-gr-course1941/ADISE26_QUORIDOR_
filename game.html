@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quoridor | Παιχνίδι</title>
+    <link rel="stylesheet" href="assets/css/GAME_THEME.css">
+    <script src="assets/js/game.js" defer></script>
+</head>
+<body class="game-page">
+    <header class="game-header">
+        <a class="brand" href="login.html" aria-label="Quoridor">
+            <span class="brand-mark">Q</span>
+            <span class="brand-name">QUORIDOR</span>
+        </a>
+
+        <div class="user-area">
+            <div class="user-avatar">Π</div>
+            <div>
+                <span class="user-label">ΣΥΝΔΕΔΕΜΕΝΟΣ</span>
+                <strong id="player-name">Όνομα παίκτη</strong>
+            </div>
+            <a class="logout-link" href="logout.php">Έξοδος</a>
+        </div>
+    </header>
+
+    <main class="game-layout">
+        <section class="game-main">
+            <div class="game-title">
+                <div>
+                    <p class="eyebrow">ΠΑΡΤΙΔΑ</p>
+                    <h1>Quoridor</h1>
+                </div>
+                <span class="game-badge">2 ΠΑΙΚΤΕΣ</span>
+            </div>
+
+            <section class="board-card" aria-label="Πίνακας παιχνιδιού">
+                <div class="board-heading">
+                    <div class="turn-indicator">
+                        <span class="turn-dot"></span>
+                        <div>
+                            <span class="user-label">ΣΕΙΡΑ ΠΑΙΞΙΑΣ</span>
+                            <strong id="turn-label">Παίκτης 1</strong>
+                        </div>
+                    </div>
+                    <span class="game-status" id="game-status">Σε εξέλιξη</span>
+                </div>
+
+                <div class="board-frame">
+                    <div
+                        class="game-board"
+                        id="game-board"
+                        role="grid"
+                        aria-label="Ταμπλό Quoridor 9 επί 9">
+                    </div>
+                </div>
+
+                <div class="players-row">
+                    <div class="player-card">
+                        <span class="player-token token-one"></span>
+                        <div>
+                            <span class="user-label">ΠΑΙΚΤΗΣ 1</span>
+                            <strong id="player-one-name">Εσύ</strong>
+                        </div>
+                        <span class="wall-count" id="player-one-walls">10 τοίχοι</span>
+                    </div>
+
+                    <div class="player-card">
+                        <span class="player-token token-two"></span>
+                        <div>
+                            <span class="user-label">ΠΑΙΚΤΗΣ 2</span>
+                            <strong id="player-two-name">Αντίπαλος</strong>
+                        </div>
+                        <span class="wall-count" id="player-two-walls">10 τοίχοι</span>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <aside class="game-sidebar">
+            <section class="info-card">
+                <p class="eyebrow">Η ΚΙΝΗΣΗ ΣΟΥ</p>
+                <h2 id="action-title">Διάλεξε κίνηση</h2>
+                <p id="game-message">
+                    Μετακίνησε το πιόνι σου ή επίλεξε τοίχο.
+                </p>
+
+                <div class="action-buttons">
+                    <button class="action-button active" id="move-mode" type="button">
+                        Κίνηση πιόνι
+                    </button>
+                    <button class="action-button" id="wall-mode" type="button">
+                        Τοποθέτηση τοίχου
+                    </button>
+                </div>
+            </section>
+
+            <section class="help-card">
+                <p class="eyebrow">ΣΤΟΧΟΣ</p>
+                <p>Φτάσε πρώτος στην απέναντι πλευρά του ταμπλό.</p>
+            </section>
+        </aside>
+    </main>
+</body>
+</html>
