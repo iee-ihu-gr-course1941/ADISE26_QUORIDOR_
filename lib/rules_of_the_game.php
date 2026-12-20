@@ -24,6 +24,9 @@ declare(strict_types=1); // Ενεργοποίηση αυστηρού τύπου
 
 function applyWall(array $game, int $x, int $y, string $orientation): ?array
 {
+    if (IsPlayWin($game) !== null) {
+        return null; // Το παιχνίδι έχει ήδη τελειώσει
+    }
     //Έλεγχος αν επιτρέπεται ο τοίχος (απόθεμα, όρια, σύγκρουση, BFS μη εγκλωβισμού)
     if (!isWallPlacementValid($x, $y, $orientation, $game)) {
         return null; // Παράνομη τοποθέτηση τοίχου
@@ -49,7 +52,9 @@ function applyWall(array $game, int $x, int $y, string $orientation): ?array
 
 function applyMove(array $game, int $newX, int $newY): ?array
 {
-
+    if (IsPlayWin($game) !== null) {
+        return null; // Το παιχνίδι έχει ήδη τελειώσει
+    }
     $validMoves = validMovementSetOfPlayer($game);
     // Έλεγχος αν η νέα θέση υπάρχει στον πίνακα με τις έγκυρες κινήσεις του παίκτη
     if (!in_array(['x' => $newX, 'y' => $newY], $validMoves, true)) {
@@ -125,6 +130,57 @@ function validMovementSetOfPlayer(array $game): array
 
     return $moves;
 }
+
+
+
+function ComputerPlayMoves(array $game): ?array
+{
+    if (IsPlayWin($game) !== null) {
+        return null; // Το παιχνίδι έχει ήδη τελειώσει
+    }
+    $player = $game['players'][$game['turn']];
+
+    // 1. τυχαια και εφόσον έχει τοίχους, δοκιμάζει να βάλει τυχαίο τοίχο
+    if ($player['walls'] > 0 && rand(1, 2) === 2) {
+        $orientations = ['H', 'V'];
+
+        // Δοκιμάζει έως 15 τυχαίες θέσεις τοίχου μέχρι να βρει κάποια νόμιμη
+        for ($i = 0; $i < 15; $i++) {
+            $wx = rand(0, 7);
+            $wy = rand(0, 7);
+            $orientation = $orientations[rand(0, 1)];
+
+            $newGame = applyWall($game, $wx, $wy, $orientation);
+            if ($newGame !== null) {
+                return $newGame; // Νομηκη τοποθέτηση τοίχου
+            }
+        }
+    }
+    // Αν έτυχε 1 ή  αν δεν έχει τοίχους, ή αν δεν βρέθηκε έγκυρος τοίχος)
+    $validMoves = validMovementSetOfPlayer($game);
+    if (empty($validMoves)) {
+        return null; // Δεν υπάρχουν έγκυρες κινήσεις
+    }
+
+    // Αντί για εντελώς τυχαία κίνηση, διαλέγει αυτήν που μειώνει περισσότερο τα βήματα προς το goal_y
+    shuffle($validMoves); // Ανακατέυουμε τις κινήσης ώστε να μην είναι πάντα η ίδια
+    $bestMove = $validMoves[0];
+    $minSteps = 85; // Αρχικοποίηση με μέγιστη τιμή για να βρούμε το ελάχιστο
+    // Για κάθε έγκυρη κίνηση, υπολογίζουμε τα βήματα προς το goal_y και κρατάμε την καλύτερη 
+    //δηλαδή εκείνη που μας δίνει τα λιγότερα επόμενα steps
+    foreach ($validMoves as $move) {
+        $steps = shortestPathSteps($game['walls'], ['x' => $move['x'], 'y' => $move['y'], 'goal_y' => $player['goal_y']]);
+        if ($steps !== null && $steps < $minSteps) {
+            $minSteps = $steps;
+            $bestMove = $move;
+        }
+    }
+
+    return applyMove($game, $bestMove['x'], $bestMove['y']);
+}
+
+
+
 
 //Βοηθητικές Συναρτήσεις ελέγχου παιχνιδού -----------------------------------------------------
 
@@ -390,6 +446,15 @@ function IsPlayWin(array $game): ?int
     }
 
     return null;
+}
+
+// Ελέγχει αν ο παίκτης δεν έχει ούτε έγκυρη κίνηση πιονιού ούτε διαθέσιμους τοίχους
+function isDeadlock(array $game): bool
+{
+    $hasMoves = !empty(validMovementSetOfPlayer($game));
+    $hasWalls = $game['players'][$game['turn']]['walls'] > 0;
+
+    return !$hasMoves && !$hasWalls;
 }
 
 // Επιστρέφει την αλλαγή σειράς του παίκτη που παίζει και ενημερώνει τον χρόνο της τελευταίας κίνησης
