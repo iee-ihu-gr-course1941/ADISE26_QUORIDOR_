@@ -14,6 +14,8 @@ CREATE TABLE IF NOT EXISTS players (
     username VARCHAR(50) NOT NULL,
     walls_left TINYINT UNSIGNED NOT NULL DEFAULT 10,
     PRIMARY KEY (game_id, piece_color),
+    UNIQUE KEY uq_game_username (game_id, username),
+    CONSTRAINT chk_walls_left CHECK (walls_left BETWEEN 0 AND 10),
     FOREIGN KEY (game_id) REFERENCES games(game_id)
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
@@ -33,6 +35,7 @@ CREATE TABLE IF NOT EXISTS board (
     x TINYINT UNSIGNED NOT NULL,
     y TINYINT UNSIGNED NOT NULL,
     PRIMARY KEY (game_id, piece_color),
+    CONSTRAINT chk_board_coords CHECK (x BETWEEN 0 AND 8 AND y BETWEEN 0 AND 8),
     FOREIGN KEY (game_id, piece_color)
         REFERENCES players(game_id, piece_color)
         ON DELETE CASCADE
@@ -45,6 +48,8 @@ CREATE TABLE IF NOT EXISTS walls (
     y TINYINT UNSIGNED NOT NULL,
     orientation ENUM('H', 'V') NOT NULL,
     PRIMARY KEY (game_id, wall_number),
+    UNIQUE KEY uq_wall_coords (game_id, x, y, orientation),
+    CONSTRAINT chk_wall_coords CHECK (x BETWEEN 0 AND 7 AND y BETWEEN 0 AND 7),
     FOREIGN KEY (game_id) REFERENCES games(game_id)
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
@@ -63,6 +68,15 @@ CREATE TABLE IF NOT EXISTS moves (
     wall_orientation ENUM('H', 'V') DEFAULT NULL,
     played_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (game_id, move_number),
+    CONSTRAINT chk_move_payload CHECK (
+        (action_type = 'pawn' AND from_x BETWEEN 0 AND 8 AND from_y BETWEEN 0 AND 8
+                              AND to_x BETWEEN 0 AND 8 AND to_y BETWEEN 0 AND 8
+                              AND wall_x IS NULL AND wall_y IS NULL AND wall_orientation IS NULL)
+        OR
+        (action_type = 'wall' AND wall_x BETWEEN 0 AND 7 AND wall_y BETWEEN 0 AND 7
+                              AND wall_orientation IN ('H', 'V')
+                              AND from_x IS NULL AND from_y IS NULL AND to_x IS NULL AND to_y IS NULL)
+    ),
     FOREIGN KEY (game_id) REFERENCES games(game_id)
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
