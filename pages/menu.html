@@ -85,6 +85,130 @@
 
     <p id="play-message" class="play-message" role="status" aria-live="polite"></p>
 </section>
+<section
+    class="settings-panel"
+    id="settings-panel"
+    aria-labelledby="settings-title"
+    hidden
+>
+    <button
+        id="close-settings-button"
+        type="button"
+        aria-label="Κλείσιμο"
+    >
+        ×
+    </button>
+
+    <h2 id="settings-title">Settings</h2>
+
+    <div>
+        <label for="sound-enabled">Ήχος παιχνιδιού</label>
+        <input id="sound-enabled" type="checkbox" checked>
+    </div>
+
+    <div>
+        <label for="sound-volume">Ένταση ήχου</label>
+        <input
+            id="sound-volume"
+            type="range"
+            min="0"
+            max="100"
+            value="70"
+        >
+    </div>
+</section>
+<section
+    class="profile-panel"
+    id="profile-panel"
+    aria-labelledby="profile-title"
+    hidden
+>
+    <button
+        id="close-profile-button"
+        type="button"
+        aria-label="Κλείσιμο"
+    >
+        ×
+    </button>
+
+    <h2 id="profile-title">Profile</h2>
+
+    <div class="profile-username">
+        <label for="profile-username-input">Username:</label>
+        <input id="profile-username-input" type="text">
+    </div>
+
+    <fieldset class="profile-skin">
+        <legend>Skin:</legend>
+
+        <div class="selected-skin" id="selected-skin" aria-label="Επιλεγμένο skin"></div>
+
+        <div class="skin-grid" id="skin-grid" aria-label="Επιλογή skin">
+            <button type="button" class="skin-choice" data-skin="1" aria-label="Skin 1" aria-pressed="true"></button>
+            <button type="button" class="skin-choice" data-skin="2" aria-label="Skin 2"></button>
+            <button type="button" class="skin-choice" data-skin="3" aria-label="Skin 3"></button>
+            <button type="button" class="skin-choice" data-skin="4" aria-label="Skin 4"></button>
+            <button type="button" class="skin-choice" data-skin="5" aria-label="Skin 5"></button>
+
+            <button type="button" class="skin-choice" data-skin="6" aria-label="Skin 6"></button>
+            <button type="button" class="skin-choice" data-skin="7" aria-label="Skin 7"></button>
+            <button type="button" class="skin-choice" data-skin="8" aria-label="Skin 8"></button>
+            <button type="button" class="skin-choice" data-skin="9" aria-label="Skin 9"></button>
+            <button type="button" class="skin-choice" data-skin="10" aria-label="Skin 10"></button>
+
+            <button type="button" class="skin-choice" data-skin="11" aria-label="Skin 11"></button>
+            <button type="button" class="skin-choice" data-skin="12" aria-label="Skin 12"></button>
+            <button type="button" class="skin-choice" data-skin="13" aria-label="Skin 13"></button>
+            <button type="button" class="skin-choice" data-skin="14" aria-label="Skin 14"></button>
+            <button type="button" class="skin-choice" data-skin="15" aria-label="Skin 15"></button>
+
+            <button type="button" class="skin-choice" data-skin="16" aria-label="Skin 16"></button>
+            <button type="button" class="skin-choice" data-skin="17" aria-label="Skin 17"></button>
+            <button type="button" class="skin-choice" data-skin="18" aria-label="Skin 18"></button>
+            <button type="button" class="skin-choice" data-skin="19" aria-label="Skin 19"></button>
+            <button type="button" class="skin-choice" data-skin="20" aria-label="Skin 20"></button>
+
+            <button type="button" class="skin-choice" data-skin="21" aria-label="Skin 21"></button>
+            <button type="button" class="skin-choice" data-skin="22" aria-label="Skin 22"></button>
+            <button type="button" class="skin-choice" data-skin="23" aria-label="Skin 23"></button>
+            <button type="button" class="skin-choice" data-skin="24" aria-label="Skin 24"></button>
+            <button type="button" class="skin-choice" data-skin="25" aria-label="Skin 25"></button>
+        </div>
+    </fieldset>
+
+    <div class="profile-actions">
+        <button id="save-profile-button" type="button">Save</button>
+        <button id="cancel-profile-button" type="button">Cancel</button>
+    </div>
+</section>
+<section
+    class="about-panel"
+    id="about-panel"
+    aria-labelledby="about-title"
+    hidden
+>
+    <button
+        id="close-about-button"
+        type="button"
+        aria-label="Κλείσιμο"
+    >
+        ×
+    </button>
+
+    <h2 id="about-title">Πώς παίζεται το Quoridor</h2>
+
+    <ol>
+        <li>Κάθε παίκτης ξεκινά στο κέντρο της δικής του πλευράς και έχει 10 τοίχους.</li>
+        <li>Σε κάθε σειρά, μετακινείς το πιόνι σου ένα τετράγωνο ή τοποθετείς έναν τοίχο.</li>
+        <li>Μπορείς να πηδήξεις πάνω από το πιόνι του αντιπάλου όταν βρίσκεται μπροστά σου. Αν υπάρχει τοίχος πίσω του, μπορείς να κινηθείς διαγώνια γύρω του.</li>
+        <li>Οι τοίχοι εμποδίζουν τη διαδρομή, αλλά πρέπει πάντα να μένει τουλάχιστον ένα μονοπάτι προς τον στόχο για κάθε παίκτη.</li>
+        <li>Κερδίζει όποιος φτάσει πρώτος στην απέναντι πλευρά.</li>
+    </ol>
+
+    <section class="created-by" aria-label="Δημιουργοί">
+        <h3>Created by: αβγ</h3>
+    </section>
+</section>
     </main>
 </body>
 </html>

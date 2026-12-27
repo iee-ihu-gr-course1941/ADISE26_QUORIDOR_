@@ -118,3 +118,54 @@ async function loadUser() {
 }
 
 loadUser();
+const menuSettingsButton = document.getElementById("settings-button");
+const menuSettingsPanel = document.getElementById("settings-panel");
+const closeSettingsButton = document.getElementById("close-settings-button");
+
+menuSettingsButton.addEventListener("click", () => {
+    document.getElementById("main-menu").hidden = true;
+    document.getElementById("play-options").hidden = true;
+    menuSettingsPanel.hidden = false;
+});
+
+closeSettingsButton.addEventListener("click", () => {
+    menuSettingsPanel.hidden = true;
+    document.getElementById("main-menu").hidden = false;
+});
+const menuProfileButton = document.getElementById("profile-button");
+const menuProfilePanel = document.getElementById("profile-panel");
+const closeProfileButton = document.getElementById("close-profile-button");
+const cancelProfileButton = document.getElementById("cancel-profile-button");
+const profileUsernameInput = document.getElementById("profile-username-input");
+
+menuProfileButton.addEventListener("click", () => {
+    const playerName = document.getElementById("player-name");
+
+    profileUsernameInput.value = playerName.textContent.trim();
+    document.getElementById("main-menu").hidden = true;
+    document.getElementById("play-options").hidden = true;
+    menuProfilePanel.hidden = false;
+});
+
+function closeMenuProfilePanel() {
+    menuProfilePanel.hidden = true;
+    document.getElementById("main-menu").hidden = false;
+}
+
+closeProfileButton.addEventListener("click", closeMenuProfilePanel);
+cancelProfileButton.addEventListener("click", closeMenuProfilePanel);
+
+const menuAboutButton = document.getElementById("about-button");
+const menuAboutPanel = document.getElementById("about-panel");
+const closeAboutButton = document.getElementById("close-about-button");
+
+menuAboutButton.addEventListener("click", () => {
+    document.getElementById("main-menu").hidden = true;
+    document.getElementById("play-options").hidden = true;
+    menuAboutPanel.hidden = false;
+});
+
+closeAboutButton.addEventListener("click", () => {
+    menuAboutPanel.hidden = true;
+    document.getElementById("main-menu").hidden = false;
+});
