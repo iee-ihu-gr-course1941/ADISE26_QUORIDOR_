@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Quoridor | Μενού</title>
     <link rel="stylesheet" href="../assets/css/MAIN_MENU.css">
+    <script src="../assets/js/menu.js" defer></script>
 </head>
 <body class="menu-page">
     <header class="menu-header">
@@ -29,7 +30,7 @@
             <h1>Καλώς ήρθες, <span id="welcome-name">παίκτη</span>.</h1>
             <p>Διάλεξε πώς θέλεις να παίξεις την επόμενη παρτίδα.</p>
         </section>
-        <section class="main-menu" aria-label="Main menu">
+        <section class="main-menu" aria-label="Main menu" id="main-menu" aria-label="Main menu">
     <p class="menu-eyebrow">MAIN MENU</p>
 
     <nav class="main-menu-buttons">
@@ -53,6 +54,28 @@
             <span aria-hidden="true">→</span>
         </button>
     </nav>
+</section>
+<section class="play-options" id="play-options" hidden>
+    <button class="back-button" id="back-to-menu" type="button">
+        ← BACK TO MENU
+    </button>
+
+    <p class="menu-eyebrow">CHOOSE YOUR OPPONENT</p>
+    <h2>Πώς θέλεις να παίξεις;</h2>
+
+    <div class="play-options-grid">
+        <a class="play-option" href="game.html?mode=human">
+            <span class="option-label">TWO PLAYERS</span>
+            <strong>Παίξε με αντίπαλο</strong>
+            <span>Μοιραστείτε το ταμπλό και παίξτε μαζί.</span>
+        </a>
+
+        <a class="play-option computer-option" href="game.html?mode=computer">
+            <span class="option-label">SINGLE PLAYER</span>
+            <strong>Παίξε με υπολογιστή</strong>
+            <span>Αντιμετώπισε τον υπολογιστή.</span>
+        </a>
+    </div>
 </section>
     </main>
 </body>
