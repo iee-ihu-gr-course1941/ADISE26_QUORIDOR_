@@ -23,7 +23,10 @@ if (backButton && mainMenu && playOptions) {
         mainMenu.hidden = false;
     });
 }
-
+/*Η startGame(action) ζητά από το API να ξεκινήσει παρτίδα.
+Το action μπορεί να είναι create, join ή create_bot. Όταν πάρει απάντηση 
+με το game_id, μεταφέρει τον χρήστη στο game.html μαζί με αυτό το ID.
+*/
 async function startGame(action) {
     actionButtons.forEach((button) => {
         if (button) button.disabled = true;
@@ -80,7 +83,10 @@ document.getElementById("join-game-button")
 
 document.getElementById("create-bot-button")
     ?.addEventListener("click", () => startGame("create_bot"));
-
+/*Η loadUser() παίρνει το όνομα από το me.php.
+Μετά το βάζει στα στοιχεία του χρήστη στο μενού. Αν δεν υπάρχει ενεργή σύνδεση, 
+οδηγεί πίσω στο login.
+*/
 async function loadUser() {
     const playerName = document.getElementById("player-name");
     const welcomeName = document.getElementById("welcome-name");

@@ -1,4 +1,4 @@
-    const board = document.getElementById("game-board");
+const board = document.getElementById("game-board");
 const gameId = new URLSearchParams(window.location.search).get("game_id");
 
 let currentState = null;
@@ -20,6 +20,12 @@ function playerName(players, color) {
     return player?.username || (color === "W" ? "Παίκτης 1" : "Παίκτης 2");
 }
 
+/*Η renderBoard(state) σχεδιάζει το ταμπλό.
+Φτιάχνει τα 81 τετράγωνα του ταμπλό 9×9, βάζει τα πιόνια στις σωστές θέσεις και 
+μαρκάρει τις νόμιμες κινήσεις. Όταν είσαι σε λειτουργία τοίχου και είναι η σειρά σου, 
+δημιουργεί και τις θέσεις όπου μπορείς να δοκιμάσεις να βάλεις τοίχο. Στο τέλος 
+αντικαθιστά το περιεχόμενο του ταμπλό με το καινούργιο.
+*/
 function renderBoard(state) {
     const elements = document.createDocumentFragment();
     const pieces = state.board || [];
@@ -108,7 +114,11 @@ function renderBoard(state) {
 
     board.replaceChildren(elements);
 }
-
+/*Η showGameState(state) ενημερώνει τα κείμενα.
+Βάζει τα ονόματα των παικτών, τους τοίχους που τους απομένουν και μηνύματα 
+όπως «Η σειρά σου» ή «Περιμένουμε αντίπαλο». Έπειτα καλεί τη renderBoard για να 
+ανανεώσει το ταμπλό.
+*/
 function showGameState(state) {
     currentState = state;
     const game = state.games?.[0];
@@ -183,7 +193,13 @@ wallModeButton.addEventListener("click", () => {
         renderBoard(currentState);
     }
 });
+//φτιάχνει ένα άδειο ταμπλό για προεπισκόπηση. Όταν έρθει πραγματική κατάσταση από το API, το ταμπλό ξανασχεδιάζεται με τα δεδομένα της παρτίδας.
 renderBoard({ board: [], valid_moves: [], walls: [] });
+/*Η loadGame() ζητά την κατάσταση από το backend.
+Κάνει αίτημα στο api.php?action=status. Αν πάρει απάντηση, εμφανίζει την 
+παρτίδα. Όσο το παιχνίδι είναι ενεργό, ξαναρωτά το API κάθε 3 δευτερόλεπτα 
+ώστε να βλέπεις και τις αλλαγές του αντιπάλου.
+*/
 async function loadGame() {
     if (refreshTimer) {
         clearTimeout(refreshTimer);
@@ -227,12 +243,16 @@ async function loadGame() {
         gameMessage.textContent = error.message;
     }
 }
-
+/*Οι submitMove και submitWall στέλνουν τις κινήσεις.
+Η submitMove ελέγχει πρώτα αν το τετράγωνο είναι μέσα στις νόμιμες κινήσεις και 
+μετά στέλνει την κίνηση στο API. Η submitWall στέλνει τις συντεταγμένες και 
+τον προσανατολισμό του τοίχου.
+*/
 async function submitMove(x, y) {
     if (submittingMove || !currentState) {
         return;
     }
-
+//Ο έλεγχος των νόμιμων κινήσεων στο JavaScript βοηθά την εμφάνιση. Το backend πρέπει επίσης να ελέγχει την κίνηση πριν την αποθηκεύσει.
     const isValidMove = (currentState.valid_moves || []).some(
         (move) => Number(move.x) === x && Number(move.y) === y
     );
@@ -320,6 +340,9 @@ async function submitWall(x, y, orientation) {
         submittingMove = false;
     }
 }
+/*Το click listener ξεχωρίζει τι πάτησες.
+Αν πάτησες θέση τοίχου, καλεί submitWall. Αν πάτησες τετράγωνο, καλεί submitMove
+*/
 board.addEventListener("click", (event) => {
     const wallSlot = event.target.closest(".wall-slot");
 
