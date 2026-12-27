@@ -64,5 +64,5 @@ if (empty($_SESSION['auth'])) {
     exit;
 }
 
-header('Location: index.php');
+header('Location: pages/menu.html');
 exit;
