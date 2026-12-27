@@ -423,7 +423,7 @@ body {
 
 .play-options-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
     margin-top: 24px;
 }
@@ -441,6 +441,10 @@ body {
     text-decoration: none;
     box-shadow: 0 10px 28px rgb(34 51 42 / 7%);
     transition: transform 160ms ease, box-shadow 160ms ease;
+    width: 100%;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
 }
 
 .play-option:hover {
@@ -485,6 +489,24 @@ body {
 .back-button:focus-visible {
     outline: 3px solid #d5a84e;
     outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .play-options-grid {
+        grid-template-columns: 1fr;
+    }
+}
+.play-option:focus-visible {
+    outline: 3px solid #d5a84e;
+    outline-offset: 3px;
+}
+
+.play-message {
+    min-height: 22px;
+    margin: 14px 0 0;
+    color: #68766d;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 @media (max-width: 600px) {

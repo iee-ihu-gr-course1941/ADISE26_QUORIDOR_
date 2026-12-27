@@ -20,7 +20,7 @@
                 <span class="user-label">ΣΥΝΔΕΔΕΜΕΝΟΣ ΩΣ</span>
                 <strong id="player-name">Όνομα παίκτη</strong>
             </div>
-            <a class="logout-link" href="logout.php">Έξοδος</a>
+            <a class="logout-link" href="../logout.php">Έξοδος</a>
         </div>
     </header>
 
@@ -64,18 +64,26 @@
     <h2>Πώς θέλεις να παίξεις;</h2>
 
     <div class="play-options-grid">
-        <a class="play-option" href="game.html?mode=human">
-            <span class="option-label">TWO PLAYERS</span>
-            <strong>Παίξε με αντίπαλο</strong>
-            <span>Μοιραστείτε το ταμπλό και παίξτε μαζί.</span>
-        </a>
+        <button class="play-option" id="create-game-button" type="button">
+            <span class="option-label">HUMAN VS HUMAN</span>
+            <strong>Δημιουργία παιχνιδιού</strong>
+            <span>Ξεκίνα παρτίδα και περίμενε αντίπαλο.</span>
+        </button>
 
-        <a class="play-option computer-option" href="game.html?mode=computer">
+        <button class="play-option" id="join-game-button" type="button">
+            <span class="option-label">JOIN A GAME</span>
+            <strong>Συμμετοχή σε παιχνίδι</strong>
+            <span>Μπες σε παρτίδα που περιμένει παίκτη.</span>
+        </button>
+
+        <button class="play-option computer-option" id="create-bot-button" type="button">
             <span class="option-label">SINGLE PLAYER</span>
             <strong>Παίξε με υπολογιστή</strong>
-            <span>Αντιμετώπισε τον υπολογιστή.</span>
-        </a>
+            <span>Ξεκίνα παρτίδα απέναντι στον υπολογιστή.</span>
+        </button>
     </div>
+
+    <p id="play-message" class="play-message" role="status" aria-live="polite"></p>
 </section>
     </main>
 </body>
