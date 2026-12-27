@@ -427,3 +427,10 @@ body {
         outline-offset: -5px;
     }
 }
+.game-board.wall-mode .wall-slot {
+    background: rgb(49 91 67 / 14%);
+}
+
+.game-board.wall-mode .wall-slot:hover {
+    background: rgb(49 91 67 / 38%);
+}
