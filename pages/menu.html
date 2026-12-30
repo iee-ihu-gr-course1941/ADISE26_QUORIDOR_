@@ -8,207 +8,149 @@
     <script src="../assets/js/menu.js" defer></script>
 </head>
 <body class="menu-page">
-    <header class="menu-header">
-        <a class="menu-brand" href="menu.html" aria-label="Quoridor">
-            <span class="brand-mark">Q</span>
-            <span class="brand-name">QUORIDOR</span>
-        </a>
 
-        <div class="menu-user">
-            <div class="user-avatar">Π</div>
-            <div>
-                <span class="user-label">ΣΥΝΔΕΔΕΜΕΝΟΣ ΩΣ</span>
-                <strong id="player-name">Όνομα παίκτη</strong>
-            </div>
-            <a class="logout-link" href="../logout.php">Έξοδος</a>
-        </div>
-    </header>
 
     <main class="menu-main">
-        <section class="welcome-section">
-            <p class="menu-eyebrow">ADISE26 · ΠΑΙΧΝΙΔΙ ΣΤΡΑΤΗΓΙΚΗΣ</p>
-            <h1>Καλώς ήρθες, <span id="welcome-name">παίκτη</span>.</h1>
-            <p>Διάλεξε πώς θέλεις να παίξεις την επόμενη παρτίδα.</p>
+
+        <!-- Τίτλος παιχνιδιού -->
+
+        <section class="main-content" aria-labelledby="main-title">
+            <h1 class="main-brand" id="main-title">QUORIDOR</h1>
+            <p class="main-tagline">build your own path</p> 
+
+            <!-- Μενού -->
+
+            <section class="main-menu" aria-label="Main menu" id="main-menu" aria-label="Main menu">
+            
+                
+
+                <nav class="main-menu-buttons">
+                    <button class="main-menu-button" id="play-button" type="button">
+                        <span>Play</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button class="main-menu-button" id="settings-button" type="button">
+                        <span>Settings</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </nav>
+
+
+            </section>
+
+            <!-- Επιλογές Παιχνιδιού -->
+
+            <section class="play-options" id="play-options" hidden>
+                <nav class="main-menu-buttons">
+
+
+                    <p class="menu-eyebrow">Select Mode</p>
+
+                    <button class="main-menu-button" id="create-game-button" type="button">
+                        <span>Humans vs Human</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button class="main-menu-button" id="join-game-button" type="button">
+                        <span>Join a Game</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button class="main-menu-button" id="create-bot-button" type="button">
+                        <span>Single Player</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button class="back-button" id="back-to-menu" type="button">
+                        ← Back to Menu
+                    </button>
+
+
+                </nav>
+
+                <p id="play-message" class="play-message" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- Ρυθμίσεις -->
+
+            <section class="settings-panel" id="settings-panel" aria-labelledby="settings-title" hidden>
+
+                <nav class="main-menu-buttons">
+                    
+
+                    <p class="menu-eyebrow">Settings</p>
+
+                    <div class="profile-username">
+                        <label for="profile-username-input">Username:</label>
+                        <input id="profile-username-input" type="text">
+                        <button id="save-profile-button" type="button">Save</button>
+                    </div>
+
+
+                    <button class="back-button" id="close-settings-button" type="button" aria-label="Κλείσιμο">
+                        ← Back to Menu
+                    </button>
+
+                </nav>
+
+            </section>
+
         </section>
-        <section class="main-menu" aria-label="Main menu" id="main-menu" aria-label="Main menu">
-    <p class="menu-eyebrow">MAIN MENU</p>
 
-    <nav class="main-menu-buttons">
-        <button class="main-menu-button play-button" id="play-button" type="button">
-            <span>PLAY</span>
-            <span aria-hidden="true">→</span>
-        </button>
-
-        <button class="main-menu-button" id="settings-button" type="button">
-            <span>SETTINGS</span>
-            <span aria-hidden="true">→</span>
-        </button>
-
-        <button class="main-menu-button" id="profile-button" type="button">
-            <span>PROFILE</span>
-            <span aria-hidden="true">→</span>
-        </button>
-
-        <button class="main-menu-button" id="about-button" type="button">
-            <span>ABOUT</span>
-            <span aria-hidden="true">→</span>
-        </button>
-    </nav>
-</section>
-<section class="play-options" id="play-options" hidden>
-    <button class="back-button" id="back-to-menu" type="button">
-        ← BACK TO MENU
-    </button>
-
-    <p class="menu-eyebrow">CHOOSE YOUR OPPONENT</p>
-    <h2>Πώς θέλεις να παίξεις;</h2>
-
-    <div class="play-options-grid">
-        <button class="play-option" id="create-game-button" type="button">
-            <span class="option-label">HUMAN VS HUMAN</span>
-            <strong>Δημιουργία παιχνιδιού</strong>
-            <span>Ξεκίνα παρτίδα και περίμενε αντίπαλο.</span>
-        </button>
-
-        <button class="play-option" id="join-game-button" type="button">
-            <span class="option-label">JOIN A GAME</span>
-            <strong>Συμμετοχή σε παιχνίδι</strong>
-            <span>Μπες σε παρτίδα που περιμένει παίκτη.</span>
-        </button>
-
-        <button class="play-option computer-option" id="create-bot-button" type="button">
-            <span class="option-label">SINGLE PLAYER</span>
-            <strong>Παίξε με υπολογιστή</strong>
-            <span>Ξεκίνα παρτίδα απέναντι στον υπολογιστή.</span>
-        </button>
-    </div>
-
-    <p id="play-message" class="play-message" role="status" aria-live="polite"></p>
-</section>
-<section
-    class="settings-panel"
-    id="settings-panel"
-    aria-labelledby="settings-title"
-    hidden
->
-    <button
-        id="close-settings-button"
-        type="button"
-        aria-label="Κλείσιμο"
-    >
-        ×
-    </button>
-
-    <h2 id="settings-title">Settings</h2>
-
-    <div>
-        <label for="sound-enabled">Ήχος παιχνιδιού</label>
-        <input id="sound-enabled" type="checkbox" checked>
-    </div>
-
-    <div>
-        <label for="sound-volume">Ένταση ήχου</label>
-        <input
-            id="sound-volume"
-            type="range"
-            min="0"
-            max="100"
-            value="70"
-        >
-    </div>
-</section>
-<section
-    class="profile-panel"
-    id="profile-panel"
-    aria-labelledby="profile-title"
-    hidden
->
-    <button
-        id="close-profile-button"
-        type="button"
-        aria-label="Κλείσιμο"
-    >
-        ×
-    </button>
-
-    <h2 id="profile-title">Profile</h2>
-
-    <div class="profile-username">
-        <label for="profile-username-input">Username:</label>
-        <input id="profile-username-input" type="text">
-    </div>
-
-    <fieldset class="profile-skin">
-        <legend>Skin:</legend>
-
-        <div class="selected-skin" id="selected-skin" aria-label="Επιλεγμένο skin"></div>
-
-        <div class="skin-grid" id="skin-grid" aria-label="Επιλογή skin">
-            <button type="button" class="skin-choice" data-skin="1" aria-label="Skin 1" aria-pressed="true"></button>
-            <button type="button" class="skin-choice" data-skin="2" aria-label="Skin 2"></button>
-            <button type="button" class="skin-choice" data-skin="3" aria-label="Skin 3"></button>
-            <button type="button" class="skin-choice" data-skin="4" aria-label="Skin 4"></button>
-            <button type="button" class="skin-choice" data-skin="5" aria-label="Skin 5"></button>
-
-            <button type="button" class="skin-choice" data-skin="6" aria-label="Skin 6"></button>
-            <button type="button" class="skin-choice" data-skin="7" aria-label="Skin 7"></button>
-            <button type="button" class="skin-choice" data-skin="8" aria-label="Skin 8"></button>
-            <button type="button" class="skin-choice" data-skin="9" aria-label="Skin 9"></button>
-            <button type="button" class="skin-choice" data-skin="10" aria-label="Skin 10"></button>
-
-            <button type="button" class="skin-choice" data-skin="11" aria-label="Skin 11"></button>
-            <button type="button" class="skin-choice" data-skin="12" aria-label="Skin 12"></button>
-            <button type="button" class="skin-choice" data-skin="13" aria-label="Skin 13"></button>
-            <button type="button" class="skin-choice" data-skin="14" aria-label="Skin 14"></button>
-            <button type="button" class="skin-choice" data-skin="15" aria-label="Skin 15"></button>
-
-            <button type="button" class="skin-choice" data-skin="16" aria-label="Skin 16"></button>
-            <button type="button" class="skin-choice" data-skin="17" aria-label="Skin 17"></button>
-            <button type="button" class="skin-choice" data-skin="18" aria-label="Skin 18"></button>
-            <button type="button" class="skin-choice" data-skin="19" aria-label="Skin 19"></button>
-            <button type="button" class="skin-choice" data-skin="20" aria-label="Skin 20"></button>
-
-            <button type="button" class="skin-choice" data-skin="21" aria-label="Skin 21"></button>
-            <button type="button" class="skin-choice" data-skin="22" aria-label="Skin 22"></button>
-            <button type="button" class="skin-choice" data-skin="23" aria-label="Skin 23"></button>
-            <button type="button" class="skin-choice" data-skin="24" aria-label="Skin 24"></button>
-            <button type="button" class="skin-choice" data-skin="25" aria-label="Skin 25"></button>
-        </div>
-    </fieldset>
-
-    <div class="profile-actions">
-        <button id="save-profile-button" type="button">Save</button>
-        <button id="cancel-profile-button" type="button">Cancel</button>
-    </div>
-</section>
-<section
-    class="about-panel"
-    id="about-panel"
-    aria-labelledby="about-title"
-    hidden
->
-    <button
-        id="close-about-button"
-        type="button"
-        aria-label="Κλείσιμο"
-    >
-        ×
-    </button>
-
-    <h2 id="about-title">Πώς παίζεται το Quoridor</h2>
-
-    <ol>
-        <li>Κάθε παίκτης ξεκινά στο κέντρο της δικής του πλευράς και έχει 10 τοίχους.</li>
-        <li>Σε κάθε σειρά, μετακινείς το πιόνι σου ένα τετράγωνο ή τοποθετείς έναν τοίχο.</li>
-        <li>Μπορείς να πηδήξεις πάνω από το πιόνι του αντιπάλου όταν βρίσκεται μπροστά σου. Αν υπάρχει τοίχος πίσω του, μπορείς να κινηθείς διαγώνια γύρω του.</li>
-        <li>Οι τοίχοι εμποδίζουν τη διαδρομή, αλλά πρέπει πάντα να μένει τουλάχιστον ένα μονοπάτι προς τον στόχο για κάθε παίκτη.</li>
-        <li>Κερδίζει όποιος φτάσει πρώτος στην απέναντι πλευρά.</li>
-    </ol>
-
-    <section class="created-by" aria-label="Δημιουργοί">
-        <h3>Created by: αβγ</h3>
-    </section>
-</section>
+            
     </main>
+
+
+    <!-- Ήχος (πάνω δεξιά) -->
+
+    <button class="corner-button sound-button" id="sound-button" type="button" aria-label="Turn sound off" aria-pressed="true"> 
+                            
+
+        <!-- Sound Off icon -->
+        <svg class="icon-off" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+
+
+
+        <!-- Sound On icon -->
+        <svg class="icon-on" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>  
+        
+        
+    </button>
+
+    <!-- Οδηγίες (κάτω αριστερά) -->
+
+    <button class="corner-button help-button" id="help-button" type="button" aria-label="Show help">?</button>
+
+    <dialog class="login-dialog" id="help-dialog">
+
+        <h2>Πώς παίζεται το Quoridor</h2>
+        <p>Φτάσε στην απέναντι πλευρά του πίνακα πριν από τον αντίπαλό σου. Μετακίνησε το πιόνι σου ή τοποθέτησε έναν τοίχο για να εμποδίσεις τον αντίπαλό σου. Όποιος φτάσει πρώτος στην απέναντι πλευρά κερδίζει!</p>
+    
+    </dialog>
+
+    <!-- Έξοδος (κάτω δεξιά) -->
+
+    <button class="corner-button logout-button" id="logout-button" type="button" aria-label="Logout">
+
+        <a class="logout-button" href="../logout.php">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+            </svg>
+        </a>
+    </button>
+        
+
 </body>
 </html>

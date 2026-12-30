@@ -23,6 +23,33 @@ if (backButton && mainMenu && playOptions) {
         mainMenu.hidden = false;
     });
 }
+
+const soundButton = document.getElementById("sound-button");
+const helpButton = document.getElementById("help-button");
+const helpDialog = document.getElementById("help-dialog");
+let isOn = true;
+            
+
+soundButton.classList.toggle("is-on", isOn);
+
+soundButton.addEventListener("click", () => {
+    isOn = !isOn;
+    soundButton.classList.toggle("is-on", isOn);
+    soundButton.setAttribute("aria-pressed", String(isOn));
+    soundButton.setAttribute("aria-label", isOn ? "Turn sound off" : "Turn sound on");
+    console.log("sound is now " + (isOn ? "on" : "off"));
+
+
+});
+
+helpButton.addEventListener("click", () => helpDialog.showModal()); //Άνοιγμα Κανόνων
+        
+helpDialog.addEventListener("click", (event) => {
+    if (event.target === helpDialog) helpDialog.close();    //Κλείσιμο κανόνων κάνοντας κλικ έξω από το παράθυρο
+}); 
+
+
+
 /*Η startGame(action) ζητά από το API να ξεκινήσει παρτίδα.
 Το action μπορεί να είναι create, join ή create_bot. Όταν πάρει απάντηση 
 με το game_id, μεταφέρει τον χρήστη στο game.html μαζί με αυτό το ID.
