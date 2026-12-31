@@ -13,12 +13,69 @@ const gameMessage = document.getElementById("game-message");
 const moveModeButton = document.getElementById("move-mode");
 const wallModeButton = document.getElementById("wall-mode");
 
+const horizontalButton = document.getElementById("horizontal-wall");
+const verticalButton = document.getElementById("vertical-wall");
+
+horizontalButton.addEventListener("click", () => {
+    if (wallModeButton.classList.contains("active")) {
+        horizontalButton.classList.add("active");
+        verticalButton.classList.remove("active");
+        horizontalButton.setAttribute("aria-pressed", "true");
+        verticalButton.setAttribute("aria-pressed", "false");
+    }
+});
+
+verticalButton.addEventListener("click", () => {
+    if (wallModeButton.classList.contains("active")) {
+        verticalButton.classList.add("active");
+        horizontalButton.classList.remove("active");
+        verticalButton.setAttribute("aria-pressed", "true");
+        horizontalButton.setAttribute("aria-pressed", "false");
+    }
+});
+
+const surrenderButton = document.getElementById("surrender-button");
+const surrenderDialog = document.getElementById("surrender-dialog");
+const confirmSurrenderButton = document.getElementById("confirm-surrender");
+const cancelSurrenderButton = document.getElementById("cancel-surrender");
+
+surrenderButton.addEventListener("click", () => {
+    surrenderDialog.showModal();
+});
+
+/*confirmSurrender() εδώ*/
+
+cancelSurrenderButton.addEventListener("click", () => {
+    surrenderDialog.close();
+});
+
+const soundButton = document.getElementById("sound-button");
+const helpButton = document.getElementById("help-button");
+const helpDialog = document.getElementById("help-dialog");
+let isOn = true;
+soundButton.classList.toggle("is-on", isOn);
+
+soundButton.addEventListener("click", () => {
+    isOn = !isOn;
+    soundButton.classList.toggle("is-on", isOn);
+    soundButton.setAttribute("aria-pressed", String(isOn));
+    soundButton.setAttribute("aria-label", isOn ? "Turn sound off" : "Turn sound on");
+    console.log("sound is now " + (isOn ? "on" : "off"));
+
+
+});
+
+
+
+
 let currentMode = "move";
 
 function playerName(players, color) {
     const player = players.find((item) => item.piece_color === color);
     return player?.username || (color === "W" ? "Παίκτης 1" : "Παίκτης 2");
 }
+
+
 
 /*Η renderBoard(state) σχεδιάζει το ταμπλό.
 Φτιάχνει τα 81 τετράγωνα του ταμπλό 9×9, βάζει τα πιόνια στις σωστές θέσεις και 
@@ -182,6 +239,10 @@ moveModeButton.addEventListener("click", () => {
         renderBoard(currentState);
     }
 });
+
+
+
+
 
 wallModeButton.addEventListener("click", () => {
     currentMode = "wall";

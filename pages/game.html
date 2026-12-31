@@ -2,104 +2,131 @@
 <html lang="el">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quoridor | Παιχνίδι</title>
     <link rel="stylesheet" href="../assets/css/GAME_THEME.css">
-    <script src="../assets/js/game.js" defer></script>
 </head>
 <body class="game-page">
     <header class="game-header">
-        <a class="brand" href="menu.html" aria-label="Quoridor">
-            <span class="brand-mark">Q</span>
-            <span class="brand-name">QUORIDOR</span>
-        </a>
 
-        <div class="user-area">
-            <div class="user-avatar">Π</div>
-            <div>
-                <span class="user-label">ΣΥΝΔΕΔΕΜΕΝΟΣ</span>
-                <strong id="player-name">Όνομα παίκτη</strong>
+
+        <section class="brand-content" aria-labelledby="login-title">
+            <h1 class="brand-title">QUORIDOR</h1>
+            <p class="brand-tagline">build your own path</p>
+        </section>
+
+        <div class="header-actions">
+            <div class="user-area">
+                <span class="user-label">ΠΑΙΚΤΗΣ</span>
+                <strong id="player-name">Εσύ</strong>
             </div>
-            <a class="logout-link" href="logout.php">Έξοδος</a>
+
+            <button type="button" class="corner-button sound-button is-on" id="sound-button" aria-label="Εναλλαγή ήχου" aria-pressed="true">
+
+
+                <!-- Sound Off icon -->
+                <svg class="icon-off" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+
+                <!-- Sound On icon -->
+                <svg class="icon-on" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 5 6 9H2v6h4l5 4V5z"></path>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>   
+                
+
+            </button>
         </div>
     </header>
 
     <main class="game-layout">
-        <section class="game-main">
-            <div class="game-title">
-                <div>
-                    <p class="eyebrow">ΠΑΡΤΙΔΑ</p>
-                    <h1>Quoridor</h1>
+        <!-- Αριστερό panel: Παίκτες, τοίχοι, επιλογή κίνησης/τοίχου (H / V) και χρονόμετρο -->
+        <aside class="info-card hud-panel" aria-label="Πληροφορίες παικτών και χειριστήρια">
+            <div class="players-row">
+                <div class="player-card">
+                    <span class="player-token token-one" aria-hidden="true"></span>
+                    <strong id="player-one-name">User 1</strong>
+                    <span class="wall-count" id="player-one-walls">... τοίχοι</span>
                 </div>
-                <span class="game-badge">2 ΠΑΙΚΤΕΣ</span>
+
+                <div class="player-card">
+                    <span class="player-token token-two" aria-hidden="true"></span>
+                    <strong id="player-two-name">User 2</strong>
+                    <span class="wall-count" id="player-two-walls">... τοίχοι</span>
+                </div>
             </div>
 
-            <section class="board-card" aria-label="Πίνακας παιχνιδιού">
-                <div class="board-heading">
-                    <div class="turn-indicator">
-                        <span class="turn-dot"></span>
-                        <div>
-                            <span class="user-label">ΣΕΙΡΑ ΠΑΙΞΙΑΣ</span>
-                            <strong id="turn-label">Παίκτης 1</strong>
-                        </div>
-                    </div>
-                    <span class="game-status" id="game-status">Σε εξέλιξη</span>
-                </div>
+            <div class="action-buttons" role="group" aria-label="Τρόπος ενέργειας">
+                <button type="button" class="action-button active" id="move-mode">
+                    Κίνηση πιόνι
+                </button>
+                <button type="button" class="action-button" id="wall-mode">
+                    Τοποθέτηση τοίχου
+                </button>
+            </div>
 
-                <div class="board-frame">
-                    <div
-                        class="game-board"
-                        id="game-board"
-                        role="grid"
-                        aria-label="Ταμπλό Quoridor 9 επί 9">
-                    </div>
-                </div>
+            <div class="wall-orientation-row" role="group" aria-label="Προσανατολισμός τοίχου">
+                <button type="button" class="action-button active" id="horizontal-wall" data-orientation="H" aria-pressed="true">H</button>
+                <button type="button" class="action-button " id="vertical-wall" data-orientation="V" aria-pressed="false">V</button>
+            </div>
 
-                <div class="players-row">
-                    <div class="player-card">
-                        <span class="player-token token-one"></span>
-                        <div>
-                            <span class="user-label">ΠΑΙΚΤΗΣ 1</span>
-                            <strong id="player-one-name">Εσύ</strong>
-                        </div>
-                        <span class="wall-count" id="player-one-walls">10 τοίχοι</span>
-                    </div>
+            <div class="timer-pill">
+                <span>Time Left:</span>
+                <strong id="timer">...</strong>
+            </div>
 
-                    <div class="player-card">
-                        <span class="player-token token-two"></span>
-                        <div>
-                            <span class="user-label">ΠΑΙΚΤΗΣ 2</span>
-                            <strong id="player-two-name">Αντίπαλος</strong>
-                        </div>
-                        <span class="wall-count" id="player-two-walls">10 τοίχοι</span>
-                    </div>
-                </div>
-            </section>
+        </aside>
+
+        <!-- Κέντρο: Ταμπλό Quoridor 9x9 -->
+        <section class="board-card" aria-label="Ταμπλό Quoridor">
+            <div class="board-frame">
+                <div class="game-board" id="game-board" role="grid" aria-label="Ταμπλό 9 επί 9"></div>
+            </div>
         </section>
 
-        <aside class="game-sidebar">
-            <section class="info-card">
-                <p class="eyebrow">Η ΚΙΝΗΣΗ ΣΟΥ</p>
-                <h2 id="action-title">Διάλεξε κίνηση</h2>
-                <p id="game-message">
-                    Μετακίνησε το πιόνι σου ή επίλεξε τοίχο.
-                </p>
-
-                <div class="action-buttons">
-                    <button class="action-button active" id="move-mode" type="button">
-                        Κίνηση πιόνι
-                    </button>
-                    <button class="action-button" id="wall-mode" type="button">
-                        Τοποθέτηση τοίχου
-                    </button>
+        <!-- Δεξί panel: Ιστορικό κινήσεων ανά παίκτη, μηνύματα κατάστασης και Surrender -->
+        <aside class="game-sidebar" aria-label="Ιστορικό κινήσεων και ενέργειες">
+            <div class="history-columns">
+                <div class="history-col history-col-one">
+                    <h3>User 1</h3>
+                    <div class="history-list" id="moves-user-one"></div>
                 </div>
+                <div class="history-col history-col-two">
+                    <h3>User 2</h3>
+                    <div class="history-list" id="moves-user-two"></div>
+                </div>
+            </div>
+
+
+
+            <button type="button" class="surrender-button" id="surrender-button">
+                Surrender
+            </button>
+        </aside>
+
+        <dialog class="surrender-dialog" id="surrender-dialog">
+
+
+            <h2>Είσαι σίγουρος ότι θέλεις να παραιτηθείς;</h2>
+            <section class="surrender-actions">
+                <button type="button" id="confirm-surrender">Surrender</button>
+                <button type="button" id="cancel-surrender">Cancel</button>
             </section>
 
-            <section class="help-card">
-                <p class="eyebrow">ΣΤΟΧΟΣ</p>
-                <p>Φτάσε πρώτος στην απέναντι πλευρά του ταμπλό.</p>
-            </section>
-        </aside>
+
+        </dialog>
+
     </main>
+
+    <script src="../assets/js/game.js"></script>
+
+            
+    
+
+    </script>
 </body>
 </html>

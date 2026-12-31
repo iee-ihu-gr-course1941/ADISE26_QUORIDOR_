@@ -97,17 +97,18 @@ body.menu-page {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    height: 64px;
     min-height: 60px;
     padding: 0 22px;
     border-radius: 14px;
     background: var(--login-gold);
-    color: #000;
+    color: #202020;
     font-family: "Trebuchet MS", Arial, sans-serif;
-    font-size: 16px;
+    font-size: 26px;
     font-weight: 400;
     letter-spacing: 0.08em;
     cursor: pointer;
-    
+    box-shadow: 0 12px 24px rgba(13, 24, 97, 0.12);
     transition: transform 150ms ease, background 150ms ease, box-shadow 150ms ease;
 }
 
